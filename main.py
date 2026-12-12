@@ -18,6 +18,8 @@ Design choices:
   count and emitted bytes match the authored line exactly.
 * The output file gets one trailing newline and mode 0644, and the
   line is printed to stdout too, so artifact and log cannot disagree.
+* Failing loudly beats emitting an entry the scorer would reject as
+  malformed, so every gate failure exits non-zero with a reason.
 """
 
 import os
